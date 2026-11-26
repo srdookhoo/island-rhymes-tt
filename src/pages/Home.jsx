@@ -150,7 +150,7 @@ export default function Home() {
               <Image src={HERO} alt="The storyteller's island" className="aspect-[4/3] w-full" fittingType="fill" />
             </div>
             <div className="float-slow absolute -bottom-6 -left-6 hidden rounded-2xl bg-poui px-6 py-4 font-heading text-charcoal shadow-xl md:block">
-              12 books · 3 ages · 1 village
+              {books?.length || 0} books · 3 ages · 1 village
             </div>
           </div>
         </div>

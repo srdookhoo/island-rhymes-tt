@@ -16,6 +16,7 @@ export default function BookDetail() {
   const [book, setBook] = useState(null);
   const [notFound, setNotFound] = useState(false);
   const [speaking, setSpeaking] = useState(false);
+  const canSpeak = typeof window !== 'undefined' && 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function';
   const { logReading } = useReadingHistory();
   const { ref, pullDistance, refreshing } = usePullToRefresh(() =>
     base44.entities.Book.get(id).then((b) => { bookCache.set(id, b); setBook(b); }).catch(() => {})
@@ -119,30 +120,20 @@ export default function BookDetail() {
               <p className="mt-3 text-lg leading-relaxed text-charcoal/80">{book.description}</p>
             </div>
 
-            {book.story && (
-              <div className="rounded-2xl bg-cream p-6 ring-1 ring-samaan/15">
-                <div className="flex items-center justify-between">
-                  <p className="font-heading text-sm uppercase tracking-wide text-samaan">Full story · for proofreading</p>
-                  <span className="rounded-full bg-poui/30 px-3 py-1 text-sm font-semibold text-charcoal/70">Draft</span>
-                </div>
-                <div className="mt-4 space-y-4">
-                  {book.story.split(/\n\n+/).map((para, i) => (
-                    <p key={i} className="whitespace-pre-line font-heading text-xl leading-relaxed text-charcoal/85">{para}</p>
-                  ))}
-                </div>
-              </div>
-            )}
-
             <div className="rounded-2xl bg-scarlet/5 p-6 ring-1 ring-scarlet/15">
               <p className="font-heading text-sm uppercase tracking-wide text-scarlet">A read-aloud snippet</p>
               <p className="mt-4 font-heading text-2xl leading-relaxed text-charcoal md:text-3xl">“{book.snippet}”</p>
-              <button
-                onClick={toggleSpeak}
-                className="mt-5 inline-flex items-center gap-2 rounded-full bg-charcoal px-5 py-2 text-sm font-semibold text-cream transition hover:bg-charcoal/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-scarlet focus-visible:ring-offset-2"
-              >
-                {speaking ? <><VolumeX className="h-4 w-4" /> Stop reading</> : <><Volume2 className="h-4 w-4" /> Hear a 30-second clip</>}
-              </button>
-              <p className="mt-2 text-sm text-charcoal/70">Read aloud in your browser — best with the volume up.</p>
+              {canSpeak && (
+                <>
+                  <button
+                    onClick={toggleSpeak}
+                    className="mt-5 inline-flex items-center gap-2 rounded-full bg-charcoal px-5 py-2 text-sm font-semibold text-cream transition hover:bg-charcoal/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-scarlet focus-visible:ring-offset-2"
+                  >
+                    {speaking ? <><VolumeX className="h-4 w-4" /> Stop reading</> : <><Volume2 className="h-4 w-4" /> Hear a 30-second clip</>}
+                  </button>
+                  <p className="mt-2 text-sm text-charcoal/70">Read aloud in your browser — best with the volume up.</p>
+                </>
+              )}
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">

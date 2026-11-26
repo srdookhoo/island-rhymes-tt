@@ -1,11 +1,18 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BookOpen, Heart } from 'lucide-react';
 import { Image } from '@/components/ui/image';
+import { base44 } from '@/api/base44Client';
 
 const HERO = 'https://media.base44.com/images/public/6abd0752646018ec90ff9353/18cc047ec_generated_image.png';
 
 export default function About() {
+  const [bookCount, setBookCount] = useState(null);
+
+  useEffect(() => {
+    base44.entities.Book.count().then(setBookCount).catch(() => {});
+  }, []);
+
   return (
     <div className="min-h-screen bg-cream">
       <section className="relative flex min-h-[360px] items-center justify-center overflow-hidden">
@@ -34,7 +41,9 @@ export default function About() {
         </div>
 
         <div className="mt-12 rounded-2xl border border-samaan/15 bg-card p-8 text-center shadow-sm">
-          <p className="font-heading text-2xl text-charcoal">12 books · 3 ages · 1 village</p>
+          <p className="font-heading text-2xl text-charcoal">
+            {bookCount ? `${bookCount} books · 3 ages · 1 village` : '3 ages · 1 village'}
+          </p>
           <p className="mt-2 text-charcoal/70">Hand-illustrated, rhyme-aloud, and made with <Heart className="inline h-4 w-4 text-scarlet" /> in Trinidad &amp; Tobago.</p>
           <Link to="/" className="mt-6 inline-flex items-center gap-2 rounded-full bg-scarlet px-8 py-3 font-heading text-lg text-cream shadow-lg transition hover:scale-105">
             Explore the stories
