@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import { Image } from '@/components/ui/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Volume2, VolumeX } from 'lucide-react';
 import { useBadges } from '@/lib/badge-context';
 import BadgePopup from '@/components/BadgePopup';
 
@@ -11,6 +11,24 @@ export default function EbookReader({ ebookId, book }) {
   const [index, setIndex] = useState(0);
   const [pending, setPending] = useState([]);
   const { markBookFinished } = useBadges();
+  const [speaking, setSpeaking] = useState(false);
+  const canSpeak =
+    typeof window !== 'undefined' &&
+    'speechSynthesis' in window &&
+    typeof window.SpeechSynthesisUtterance === 'function';
+
+  // Stop any narration when the page changes or the reader closes.
+  useEffect(() => {
+    if (!canSpeak) return;
+    window.speechSynthesis.cancel();
+    setSpeaking(false);
+  }, [index, canSpeak]);
+
+  useEffect(() => {
+    return () => {
+      if (canSpeak) window.speechSynthesis.cancel();
+    };
+  }, [canSpeak]);
 
   useEffect(() => {
     setPages(null);
@@ -56,6 +74,24 @@ export default function EbookReader({ ebookId, book }) {
   const atStart = index === 0;
   const atEnd = index === pages.length - 1;
 
+  function toggleSpeak() {
+    if (!canSpeak) return;
+    if (speaking) {
+      window.speechSynthesis.cancel();
+      setSpeaking(false);
+      return;
+    }
+    const text = [page.label, page.text].filter(Boolean).join('. ');
+    if (!text) return;
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = 0.9;
+    u.pitch = 1.05;
+    u.onend = () => setSpeaking(false);
+    u.onerror = () => setSpeaking(false);
+    window.speechSynthesis.speak(u);
+    setSpeaking(true);
+  }
+
   return (
     <div>
       <div className="relative">
@@ -97,7 +133,7 @@ export default function EbookReader({ ebookId, book }) {
         )}
       </div>
 
-      <div className="mt-4 flex items-center justify-between">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <p className="font-heading text-lg text-charcoal">
           {page.is_cover ? (
             'Cover'
@@ -110,9 +146,21 @@ export default function EbookReader({ ebookId, book }) {
             <span className="text-charcoal/70">{page.label}</span>
           )}
         </p>
-        <p className="text-sm text-charcoal/70">
-          {index + 1} / {pages.length}
-        </p>
+        <div className="flex shrink-0 items-center gap-3">
+          <p className="text-sm text-charcoal/70">
+            {index + 1} / {pages.length}
+          </p>
+          {canSpeak && (
+            <button
+              type="button"
+              onClick={toggleSpeak}
+              aria-label={speaking ? 'Stop reading' : 'Read this page to me'}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-charcoal px-4 py-2 text-sm font-semibold text-cream transition hover:bg-charcoal/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-scarlet focus-visible:ring-offset-2"
+            >
+              {speaking ? <><VolumeX className="h-4 w-4" /> Stop</> : <><Volume2 className="h-4 w-4" /> Read to me</>}
+            </button>
+          )}
+        </div>
       </div>
 
       {page.text && (
