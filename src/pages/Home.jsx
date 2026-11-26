@@ -58,30 +58,32 @@ export default function Home() {
           <p className="mt-8 max-w-xl text-lg text-cream/90 md:text-xl">
             A series of Caribbean stories from Trinidad &amp; Tobago — from a crapaud's first splash to soca in the savannah.
           </p>
-          <a href="#infants" className="mt-10 inline-flex items-center gap-2 rounded-full bg-poui px-8 py-3 font-heading text-lg text-charcoal shadow-xl transition hover:scale-105">
+          <div className="mt-8 w-full max-w-md">
+            <SearchBar value={query} onChange={setQuery} />
+            <p className="mt-3 text-sm text-cream/80">
+              Search by title or theme — “Carnival”, “Beach”, “Divali”…
+            </p>
+          </div>
+          <a href="#infants" className="mt-8 inline-flex items-center gap-2 rounded-full bg-poui px-8 py-3 font-heading text-lg text-charcoal shadow-xl transition hover:scale-105">
             Begin the journey <ArrowRight className="h-5 w-5" />
           </a>
         </div>
       </section>
 
       {/* Intro band */}
-      <section className="bg-cream px-6 py-16 text-center">
-        <div className="mx-auto flex max-w-3xl flex-col items-center">
-          <BookOpen className="h-8 w-8 text-scarlet" />
-          <p className="mt-4 font-heading text-2xl text-charcoal md:text-3xl">
-            “In the tradition of Trinbago culture — rhymes you can march to, stories you can sing.”
-          </p>
-          <p className="mt-4 text-charcoal/70">
-            Each tale is built on a beat: read-aloud verse, West Indian folklore, and art painted in the golden hour.
-          </p>
-          <div className="mt-8 w-full">
-            <SearchBar value={query} onChange={setQuery} />
-            <p className="mt-3 text-sm text-charcoal/70">
-              Try a title or a theme — “Carnival”, “Beach”, “Divali”…
+      {!q && (
+        <section className="bg-cream px-6 py-16 text-center">
+          <div className="mx-auto flex max-w-3xl flex-col items-center">
+            <BookOpen className="h-8 w-8 text-scarlet" />
+            <p className="mt-4 font-heading text-2xl text-charcoal md:text-3xl">
+              “In the tradition of Trinbago culture — rhymes you can march to, stories you can sing.”
+            </p>
+            <p className="mt-4 text-charcoal/70">
+              Each tale is built on a beat: read-aloud verse, West Indian folklore, and art painted in the golden hour.
             </p>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Age galleries */}
       {!books ? (
