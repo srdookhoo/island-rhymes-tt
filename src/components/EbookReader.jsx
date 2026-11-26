@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import { Image } from '@/components/ui/image';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -12,20 +12,70 @@ export default function EbookReader({ ebookId, book }) {
   const [pending, setPending] = useState([]);
   const { markBookFinished } = useBadges();
   const [speaking, setSpeaking] = useState(false);
+  const autoRef = useRef(false);
+  const utterRef = useRef(null);
   const canSpeak =
     typeof window !== 'undefined' &&
     'speechSynthesis' in window &&
     typeof window.SpeechSynthesisUtterance === 'function';
 
-  // Stop any narration when the page changes or the reader closes.
+  function stopSpeaking() {
+    autoRef.current = false;
+    utterRef.current = null;
+    if (canSpeak) window.speechSynthesis.cancel();
+    setSpeaking(false);
+  }
+
+  function speakText(text, onDone) {
+    const token = {};
+    utterRef.current = token;
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = 0.9;
+    u.pitch = 1.05;
+    const settle = (finished) => {
+      if (utterRef.current !== token) return;
+      utterRef.current = null;
+      if (finished) onDone();
+      else stopSpeaking();
+    };
+    u.onend = () => settle(true);
+    u.onerror = () => settle(false);
+    window.speechSynthesis.speak(u);
+    setSpeaking(true);
+  }
+
+  // Read the given page, then turn to the next one automatically.
+  function readPage(i) {
+    const p = pages?.[i];
+    const text = p ? [p.label, p.text].filter(Boolean).join('. ') : '';
+    if (!canSpeak || !text) {
+      stopSpeaking();
+      return;
+    }
+    utterRef.current = null;
+    window.speechSynthesis.cancel();
+    speakText(text, () => {
+      if (i < (pages?.length || 0) - 1) setIndex(i + 1);
+      else stopSpeaking();
+    });
+  }
+
+  // While reading aloud, a page turn starts narrating the new page; otherwise it stops narration.
   useEffect(() => {
     if (!canSpeak) return;
-    window.speechSynthesis.cancel();
-    setSpeaking(false);
-  }, [index, canSpeak]);
+    if (autoRef.current) readPage(index);
+    else {
+      utterRef.current = null;
+      window.speechSynthesis.cancel();
+      setSpeaking(false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [index]);
 
   useEffect(() => {
     return () => {
+      autoRef.current = false;
+      utterRef.current = null;
       if (canSpeak) window.speechSynthesis.cancel();
     };
   }, [canSpeak]);
@@ -77,19 +127,11 @@ export default function EbookReader({ ebookId, book }) {
   function toggleSpeak() {
     if (!canSpeak) return;
     if (speaking) {
-      window.speechSynthesis.cancel();
-      setSpeaking(false);
+      stopSpeaking();
       return;
     }
-    const text = [page.label, page.text].filter(Boolean).join('. ');
-    if (!text) return;
-    const u = new SpeechSynthesisUtterance(text);
-    u.rate = 0.9;
-    u.pitch = 1.05;
-    u.onend = () => setSpeaking(false);
-    u.onerror = () => setSpeaking(false);
-    window.speechSynthesis.speak(u);
-    setSpeaking(true);
+    autoRef.current = true;
+    readPage(index);
   }
 
   return (
