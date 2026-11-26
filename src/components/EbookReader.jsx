@@ -6,12 +6,42 @@ import { ChevronLeft, ChevronRight, Volume2, VolumeX } from 'lucide-react';
 import { useBadges } from '@/lib/badge-context';
 import BadgePopup from '@/components/BadgePopup';
 
+// Splits page text into words so the word being spoken can be highlighted.
+function highlightWords(text, offset, charIndex) {
+  const parts = text.split(/(\s+)/);
+  let pos = offset;
+  const items = parts.map((part) => {
+    const item = { part, start: pos, isWord: /\S/.test(part) };
+    pos += part.length;
+    return item;
+  });
+  let active = -1;
+  if (charIndex >= 0) {
+    items.forEach((item, i) => {
+      if (item.isWord && item.start <= charIndex) active = i;
+    });
+  }
+  return items.map((item, i) =>
+    item.isWord ? (
+      <span
+        key={i}
+        className={i === active ? 'rounded px-0.5 bg-poui/70 text-charcoal dark:bg-poui dark:text-charcoal' : undefined}
+      >
+        {item.part}
+      </span>
+    ) : (
+      item.part
+    )
+  );
+}
+
 export default function EbookReader({ ebookId, book }) {
   const [pages, setPages] = useState(null);
   const [index, setIndex] = useState(0);
   const [pending, setPending] = useState([]);
   const { markBookFinished } = useBadges();
   const [speaking, setSpeaking] = useState(false);
+  const [charIndex, setCharIndex] = useState(-1);
   const autoRef = useRef(false);
   const utterRef = useRef(null);
   const canSpeak =
@@ -24,6 +54,7 @@ export default function EbookReader({ ebookId, book }) {
     utterRef.current = null;
     if (canSpeak) window.speechSynthesis.cancel();
     setSpeaking(false);
+    setCharIndex(-1);
   }
 
   function speakText(text, onDone) {
@@ -40,6 +71,10 @@ export default function EbookReader({ ebookId, book }) {
     };
     u.onend = () => settle(true);
     u.onerror = () => settle(false);
+    // Word-by-word highlight as the words are spoken.
+    u.onboundary = (e) => {
+      if (utterRef.current === token && typeof e.charIndex === 'number') setCharIndex(e.charIndex);
+    };
     window.speechSynthesis.speak(u);
     setSpeaking(true);
   }
@@ -53,6 +88,7 @@ export default function EbookReader({ ebookId, book }) {
       return;
     }
     utterRef.current = null;
+    setCharIndex(-1);
     window.speechSynthesis.cancel();
     speakText(text, () => {
       if (i < (pages?.length || 0) - 1) setIndex(i + 1);
@@ -207,7 +243,9 @@ export default function EbookReader({ ebookId, book }) {
 
       {page.text && (
         <div className="mt-4 rounded-2xl bg-cream p-5 ring-1 ring-samaan/15">
-          <p className="whitespace-pre-line font-heading text-xl leading-relaxed text-charcoal/85">{page.text}</p>
+          <p className="whitespace-pre-line font-heading text-xl leading-relaxed text-charcoal/85">
+            {highlightWords(page.text, page.label ? page.label.length + 2 : 0, charIndex)}
+          </p>
         </div>
       )}
 
