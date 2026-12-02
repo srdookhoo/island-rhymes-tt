@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import EbookReader from '@/components/EbookReader';
+import ShareButton from '@/components/ShareButton';
 
 export default function EbookLayout({ book }) {
   return (
@@ -18,6 +19,10 @@ export default function EbookLayout({ book }) {
             <h1 className="font-heading text-2xl text-charcoal md:text-3xl">{book.title}</h1>
             <p className="text-sm text-charcoal/60">{book.age_label}</p>
           </div>
+        </div>
+
+        <div className="mt-4 flex justify-end">
+          <ShareButton title={book.title} text={`Read “${book.title}” on Island Rhymes T&T`} />
         </div>
 
         <div className="mt-6">

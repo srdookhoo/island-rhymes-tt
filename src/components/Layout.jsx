@@ -5,6 +5,7 @@ import LeafNav from '@/components/LeafNav';
 import SiteFooter from '@/components/SiteFooter';
 import Header from '@/components/Header';
 import TabBar from '@/components/TabBar';
+import OnboardingTour from '@/components/OnboardingTour';
 
 function AnimatedOutlet() {
   const outlet = useOutlet();
@@ -38,6 +39,7 @@ export default function Layout() {
       <SiteFooter />
       <div className="h-20 safe-bottom" aria-hidden="true" />
       <TabBar />
+      <OnboardingTour />
     </div>
   );
 }

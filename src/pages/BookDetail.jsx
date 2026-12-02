@@ -8,6 +8,7 @@ import EbookLayout from '@/components/EbookLayout';
 import BackButton from '@/components/BackButton';
 import { usePullToRefresh } from '@/hooks/usePullToRefresh';
 import PullIndicator from '@/components/PullIndicator';
+import ShareButton from '@/components/ShareButton';
 
 const bookCache = new Map();
 
@@ -112,6 +113,12 @@ export default function BookDetail() {
                     <Sparkles className="h-3 w-3" /> {t}
                   </span>
                 ))}
+              </div>
+              <div className="mt-4">
+                <ShareButton
+                  title={book.title}
+                  text={`Read “${book.title}” on Island Rhymes T&T`}
+                />
               </div>
             </div>
 

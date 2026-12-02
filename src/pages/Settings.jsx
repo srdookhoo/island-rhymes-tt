@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { useAuth } from '@/lib/AuthContext';
 import { base44 } from '@/api/base44Client';
-import { LogOut, Trash2, User as UserIcon, AlertTriangle } from 'lucide-react';
+import { LogOut, Trash2, User as UserIcon, AlertTriangle, Compass } from 'lucide-react';
+import { startTour } from '@/lib/onboarding';
 import {
   AlertDialog,
   AlertDialogTrigger,
@@ -56,6 +57,16 @@ export default function Settings() {
             className="inline-flex items-center gap-2 rounded-full border border-samaan/20 px-5 py-2.5 text-charcoal transition hover:border-scarlet hover:text-scarlet focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-scarlet focus-visible:ring-offset-2"
           >
             <LogOut className="h-4 w-4" /> Log out
+          </button>
+        </section>
+
+        <section className="mt-6">
+          <button
+            type="button"
+            onClick={startTour}
+            className="inline-flex items-center gap-2 rounded-full border border-samaan/20 px-5 py-2.5 text-charcoal transition hover:border-scarlet hover:text-scarlet focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-scarlet focus-visible:ring-offset-2"
+          >
+            <Compass className="h-4 w-4" /> Replay the welcome tour
           </button>
         </section>
 
