@@ -10,6 +10,7 @@ import { usePullToRefresh } from '@/hooks/usePullToRefresh';
 import PullIndicator from '@/components/PullIndicator';
 import ShareButton from '@/components/ShareButton';
 import ReviewSection from '@/components/ReviewSection';
+import ThemeTags from '@/components/ThemeTags';
 
 const bookCache = new Map();
 
@@ -84,8 +85,6 @@ export default function BookDetail() {
     return <EbookLayout book={book} />;
   }
 
-  const themes = (book.themes || '').split(',').map((t) => t.trim()).filter(Boolean);
-
   return (
     <div ref={ref} className="px-6 py-10 md:py-16">
       <PullIndicator className="mx-auto max-w-6xl" pullDistance={pullDistance} refreshing={refreshing} />
@@ -108,13 +107,7 @@ export default function BookDetail() {
           <div className="space-y-8 md:space-y-10">
             <div>
               <h1 className="font-heading text-4xl text-charcoal md:text-5xl">{book.title}</h1>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {themes.map((t) => (
-                  <span key={t} className="inline-flex items-center gap-1 rounded-full bg-samaan/10 px-3 py-1 text-sm font-semibold text-samaan">
-                    <Sparkles className="h-3 w-3" /> {t}
-                  </span>
-                ))}
-              </div>
+              <ThemeTags themes={book.themes} className="mt-3" />
               <div className="mt-4">
                 <ShareButton
                   title={book.title}

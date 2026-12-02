@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 import EbookReader from '@/components/EbookReader';
 import ShareButton from '@/components/ShareButton';
 import ReviewSection from '@/components/ReviewSection';
+import ThemeTags from '@/components/ThemeTags';
 
 export default function EbookLayout({ book }) {
   return (
@@ -22,7 +23,8 @@ export default function EbookLayout({ book }) {
           </div>
         </div>
 
-        <div className="mt-4 flex justify-end">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <ThemeTags themes={book.themes} />
           <ShareButton title={book.title} text={`Read “${book.title}” on Island Rhymes T&T`} />
         </div>
 
