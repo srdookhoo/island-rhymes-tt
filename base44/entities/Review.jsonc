@@ -1,0 +1,54 @@
+{
+  "name": "Review",
+  "type": "object",
+  "properties": {
+    "book_id": {
+      "type": "string",
+      "description": "The Book this review belongs to"
+    },
+    "rating": {
+      "type": "number",
+      "description": "Star rating from 1 to 5"
+    },
+    "comment": {
+      "type": "string",
+      "description": "What the reader or parent thought of the story"
+    },
+    "reviewer_name": {
+      "type": "string",
+      "description": "Display name of the person who left the review"
+    }
+  },
+  "required": [
+    "book_id",
+    "rating"
+  ],
+  "rls": {
+    "read": {},
+    "create": {},
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

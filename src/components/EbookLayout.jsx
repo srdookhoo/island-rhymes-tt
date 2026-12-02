@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import EbookReader from '@/components/EbookReader';
 import ShareButton from '@/components/ShareButton';
+import ReviewSection from '@/components/ReviewSection';
 
 export default function EbookLayout({ book }) {
   return (
@@ -27,6 +28,10 @@ export default function EbookLayout({ book }) {
 
         <div className="mt-6">
           <EbookReader ebookId={book.ebook_id} book={book} />
+        </div>
+
+        <div className="mt-10">
+          <ReviewSection bookId={book.id} />
         </div>
       </div>
     </div>

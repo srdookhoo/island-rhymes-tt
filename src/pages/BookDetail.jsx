@@ -9,6 +9,7 @@ import BackButton from '@/components/BackButton';
 import { usePullToRefresh } from '@/hooks/usePullToRefresh';
 import PullIndicator from '@/components/PullIndicator';
 import ShareButton from '@/components/ShareButton';
+import ReviewSection from '@/components/ReviewSection';
 
 const bookCache = new Map();
 
@@ -156,6 +157,10 @@ export default function BookDetail() {
               </div>
             </div>
           </div>
+        </div>
+
+        <div className="mt-12">
+          <ReviewSection bookId={book.id} />
         </div>
       </div>
     </div>
