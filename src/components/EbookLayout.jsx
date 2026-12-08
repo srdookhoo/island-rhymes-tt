@@ -5,6 +5,7 @@ import EbookReader from '@/components/EbookReader';
 import ShareButton from '@/components/ShareButton';
 import ReviewSection from '@/components/ReviewSection';
 import ThemeTags from '@/components/ThemeTags';
+import FavoriteButton from '@/components/FavoriteButton';
 
 export default function EbookLayout({ book }) {
   return (
@@ -25,7 +26,10 @@ export default function EbookLayout({ book }) {
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <ThemeTags themes={book.themes} />
-          <ShareButton title={book.title} text={`Read “${book.title}” on Island Rhymes T&T`} />
+          <div className="flex flex-wrap items-center gap-2">
+            <FavoriteButton book={book} />
+            <ShareButton title={book.title} text={`Read “${book.title}” on Island Rhymes T&T`} />
+          </div>
         </div>
 
         <div className="mt-6">

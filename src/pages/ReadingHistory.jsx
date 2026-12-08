@@ -1,26 +1,25 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Image } from '@/components/ui/image';
 import { useReadingHistory } from '@/lib/reading-history-context';
-import { History, BookOpen, Trash2, ArrowRight } from 'lucide-react';
+import { useBadges } from '@/lib/badge-context';
+import { History, BookOpen, Trash2, ArrowRight, Heart } from 'lucide-react';
 import { usePullToRefresh } from '@/hooks/usePullToRefresh';
 import PullIndicator from '@/components/PullIndicator';
+import HistoryEntry from '@/components/HistoryEntry';
 
-function timeAgo(ts) {
-  const diff = Date.now() - ts;
-  const mins = Math.floor(diff / 60000);
-  if (mins < 1) return 'Just now';
-  if (mins < 60) return `${mins} min ago`;
-  const hrs = Math.floor(mins / 60);
-  if (hrs < 24) return `${hrs} hr ago`;
-  const days = Math.floor(hrs / 24);
-  if (days < 7) return `${days} day${days === 1 ? '' : 's'} ago`;
-  return new Date(ts).toLocaleDateString();
-}
+const TABS = [
+  { id: 'all', label: 'All stories' },
+  { id: 'favorites', label: 'Favourites' },
+];
 
 export default function ReadingHistory() {
-  const { history, clearHistory, refresh } = useReadingHistory();
+  const { history, favorites, clearHistory, refresh } = useReadingHistory();
+  const { finished } = useBadges();
   const { ref, pullDistance, refreshing } = usePullToRefresh(refresh);
+  const [tab, setTab] = useState('all');
+
+  const entries = tab === 'favorites' ? favorites : history;
+  const isFinished = (entry) => Boolean(entry.ebook_id && finished?.has(entry.ebook_id));
 
   return (
     <div ref={ref} className="px-6 py-12 md:py-16">
@@ -34,21 +33,55 @@ export default function ReadingHistory() {
               The stories you've opened, most recent first. Pick up right where you left off.
             </p>
           </div>
-          {history.length > 0 && (
+          {tab === 'all' && history.length > 0 && (
             <button
               onClick={clearHistory}
-              className="inline-flex items-center gap-2 rounded-full border border-samaan/20 px-4 py-2 text-sm text-charcoal/70 transition hover:border-scarlet hover:text-scarlet focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-scarlet focus-visible:ring-offset-2"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-samaan/20 px-4 py-2 text-sm text-charcoal/70 transition hover:border-scarlet hover:text-scarlet focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-scarlet focus-visible:ring-offset-2"
             >
               <Trash2 className="h-4 w-4" /> Clear history
             </button>
           )}
         </div>
 
-        {history.length === 0 ? (
+        <div className="mt-8 flex flex-wrap gap-2">
+          {[
+            { id: 'all', label: 'All stories', count: history.length },
+            { id: 'favorites', label: 'Favourites', count: favorites.length },
+          ].map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setTab(t.id)}
+              aria-pressed={tab === t.id}
+              className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-scarlet focus-visible:ring-offset-2 ${
+                tab === t.id
+                  ? 'bg-samaan text-cream'
+                  : 'bg-cream text-charcoal/70 ring-1 ring-samaan/15 hover:text-scarlet'
+              }`}
+            >
+              {t.label}
+              <span className={tab === t.id ? 'text-cream/70' : 'text-charcoal/45'}>{t.count}</span>
+            </button>
+          ))}
+        </div>
+
+        {entries.length === 0 ? (
           <div className="mt-16 flex flex-col items-center text-center">
-            <History className="h-12 w-12 text-samaan/40" />
-            <p className="mt-4 font-heading text-2xl text-charcoal/70">No stories opened yet</p>
-            <p className="mt-2 text-charcoal/70">Open a book and it'll show up here.</p>
+            {tab === 'favorites' ? (
+              <>
+                <Heart className="h-12 w-12 text-samaan/40" />
+                <p className="mt-4 font-heading text-2xl text-charcoal/70">No favourites yet</p>
+                <p className="mt-2 text-charcoal/70">
+                  Open a story and tap “Add to favourites” to keep it close.
+                </p>
+              </>
+            ) : (
+              <>
+                <History className="h-12 w-12 text-samaan/40" />
+                <p className="mt-4 font-heading text-2xl text-charcoal/70">No stories opened yet</p>
+                <p className="mt-2 text-charcoal/70">Open a book and it'll show up here.</p>
+              </>
+            )}
             <Link
               to="/"
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-poui px-6 py-3 font-heading text-lg text-charcoal transition hover:brightness-105"
@@ -57,30 +90,9 @@ export default function ReadingHistory() {
             </Link>
           </div>
         ) : (
-          <ul className="mt-10 space-y-4">
-            {history.map((entry) => (
-              <li key={entry.id}>
-                <Link
-                  to={`/book/${entry.id}`}
-                  className="flex items-center gap-5 rounded-2xl bg-cream p-4 ring-1 ring-samaan/15 transition hover:ring-scarlet/40"
-                >
-                  <div className="h-24 w-16 shrink-0 overflow-hidden rounded-lg shadow">
-                    <Image src={entry.cover_image} alt={entry.title} className="h-full w-full" fittingType="fill" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="font-heading text-xl text-charcoal">{entry.title}</p>
-                    {entry.age_label && (
-                      <p className="mt-1 text-sm text-charcoal/60">{entry.age_label}</p>
-                    )}
-                    <p className="mt-2 text-sm uppercase tracking-wide text-samaan">
-                      Opened {timeAgo(entry.openedAt)}
-                    </p>
-                  </div>
-                  <span className="hidden shrink-0 items-center gap-1 text-sm font-semibold text-scarlet sm:inline-flex">
-                    Continue <ArrowRight className="h-4 w-4" />
-                  </span>
-                </Link>
-              </li>
+          <ul className="mt-8 space-y-4">
+            {entries.map((entry) => (
+              <HistoryEntry key={entry.id} entry={entry} finished={isFinished(entry)} />
             ))}
           </ul>
         )}

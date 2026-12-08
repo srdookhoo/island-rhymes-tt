@@ -11,6 +11,7 @@ import PullIndicator from '@/components/PullIndicator';
 import ShareButton from '@/components/ShareButton';
 import ReviewSection from '@/components/ReviewSection';
 import ThemeTags from '@/components/ThemeTags';
+import FavoriteButton from '@/components/FavoriteButton';
 
 const bookCache = new Map();
 
@@ -108,7 +109,8 @@ export default function BookDetail() {
             <div>
               <h1 className="font-heading text-4xl text-charcoal md:text-5xl">{book.title}</h1>
               <ThemeTags themes={book.themes} className="mt-3" />
-              <div className="mt-4">
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <FavoriteButton book={book} />
                 <ShareButton
                   title={book.title}
                   text={`Read “${book.title}” on Island Rhymes T&T`}
