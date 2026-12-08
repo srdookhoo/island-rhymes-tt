@@ -20,6 +20,7 @@ const About = lazy(() => import('@/pages/About'));
 const Contact = lazy(() => import('@/pages/Contact'));
 const Settings = lazy(() => import('@/pages/Settings'));
 const PrivacyPolicy = lazy(() => import('@/pages/PrivacyPolicy'));
+const DataSafety = lazy(() => import('@/pages/DataSafety'));
 const TermsOfUse = lazy(() => import('@/pages/TermsOfUse'));
 
 const AuthenticatedApp = () => {
@@ -58,6 +59,7 @@ const AuthenticatedApp = () => {
           <Route path="/contact" element={<Contact />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />
+          <Route path="/data-safety" element={<DataSafety />} />
           <Route path="/terms" element={<TermsOfUse />} />
         </Route>
         <Route path="*" element={<PageNotFound />} />
