@@ -37,7 +37,7 @@ export default function PrivacyPolicy() {
             <p><strong>Account information.</strong> When you create an account, we store your email address and an encrypted password. If you sign in with Google, Microsoft, Facebook, or Apple, we receive only the details those providers share with us (such as your email) to sign you in.</p>
             <p><strong>Reading activity.</strong> Your reading history and earned badges are stored locally on your device using your browser&apos;s storage. They are not sent to our servers.</p>
             <p><strong>Purchase information.</strong> When you buy a book, the purchase is processed by Google Play Billing. We receive a purchase token and order identifier from Google so we can grant and verify your access to the purchased book.</p>
-            <p><strong>Usage data.</strong> We may collect anonymous analytics about how the app is used (such as which screens are opened) to improve it.</p>
+            <p><strong>Usage data and device identifiers.</strong> We may collect anonymous analytics about how the app is used (such as which screens are opened) to improve it. The mobile app version also uses a device and app-instance identifier for app functionality, account security and crash diagnostics. It is never used for advertising and never sold.</p>
           </Section>
 
           <Section title="2. How we use information">

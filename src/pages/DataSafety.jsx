@@ -34,6 +34,13 @@ const DATA_TYPES = [
     optional: 'Only if you buy a book',
   },
   {
+    name: 'Device or other IDs',
+    collected: 'Collected',
+    shared: 'Not shared',
+    purpose: 'A device and app-instance identifier used by the mobile app so it can run correctly, keep accounts secure and report crashes.',
+    optional: 'Required for the mobile app to run',
+  },
+  {
     name: 'Reviews you write',
     collected: 'Collected',
     shared: 'Visible to other readers in the app',
@@ -54,7 +61,7 @@ const NOT_COLLECTED = [
   'Contacts, calendar or call logs',
   'Photos, videos or files on your device',
   'Camera or microphone access',
-  'Advertising ID or cross-app tracking',
+  'Advertising IDs used to target ads elsewhere (the app shows no advertising)',
   'Card or bank details (payments are handled by Google Play)',
 ];
 
