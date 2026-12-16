@@ -36,12 +36,11 @@ export default function PrivacyPolicy() {
           <Section title="1. Information we collect">
             <p><strong>Account information.</strong> When you create an account, we store your email address and an encrypted password. If you sign in with Google, Microsoft, Facebook, or Apple, we receive only the details those providers share with us (such as your email) to sign you in.</p>
             <p><strong>Reading activity.</strong> Your reading history and earned badges are stored locally on your device using your browser&apos;s storage. They are not sent to our servers.</p>
-            <p><strong>Purchase information.</strong> When you buy a book, the purchase is processed by Google Play Billing. We receive a purchase token and order identifier from Google so we can grant and verify your access to the purchased book.</p>
             <p><strong>Usage data and device identifiers.</strong> We may collect anonymous analytics about how the app is used (such as which screens are opened) to improve it. The mobile app version also uses a device and app-instance identifier for app functionality, account security and crash diagnostics. It is never used for advertising and never sold.</p>
           </Section>
 
           <Section title="2. How we use information">
-            <p>We use your information to: create and manage your account; remember your reading history and badges on your device; grant access to books you purchase; respond to support requests; and improve the app&apos;s content and performance.</p>
+            <p>We use your information to: create and manage your account; remember your reading history and badges on your device; respond to support requests; and improve the app&apos;s content and performance.</p>
           </Section>
 
           <Section title="3. Children&apos;s privacy">
@@ -49,7 +48,7 @@ export default function PrivacyPolicy() {
           </Section>
 
           <Section title="4. How we share information">
-            <p>We do not sell your information. We share it only with the service providers that help run the app (such as Google Play Billing for purchases and the sign-in providers listed above), and where required by law. These providers process your data under their own privacy policies.</p>
+            <p>We do not sell your information. We share it only with the service providers that help run the app (such as the sign-in providers listed above), and where required by law. These providers process your data under their own privacy policies.</p>
           </Section>
 
           <Section title="5. Data retention">
@@ -61,7 +60,7 @@ export default function PrivacyPolicy() {
           </Section>
 
           <Section title="7. Security">
-            <p>We use reasonable measures to protect your information, but no method of transmission or storage is completely secure. Passwords are encrypted and purchase tokens are verified with Google before access is granted.</p>
+            <p>We use reasonable measures to protect your information, but no method of transmission or storage is completely secure. Passwords are encrypted, and access to stored data is limited to the people who run the library.</p>
           </Section>
 
           <Section title="8. Changes to this policy">
