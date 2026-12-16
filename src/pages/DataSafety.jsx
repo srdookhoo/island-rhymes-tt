@@ -27,13 +27,6 @@ const DATA_TYPES = [
     optional: 'Required for email sign-in',
   },
   {
-    name: 'Purchase history',
-    collected: 'Collected',
-    shared: 'Shared with Google Play billing',
-    purpose: 'Confirming a purchase and unlocking the book you bought.',
-    optional: 'Only if you buy a book',
-  },
-  {
     name: 'Device or other IDs',
     collected: 'Collected',
     shared: 'Not shared',
@@ -62,7 +55,7 @@ const NOT_COLLECTED = [
   'Photos, videos or files on your device',
   'Camera or microphone access',
   'Advertising IDs used to target ads elsewhere (the app shows no advertising)',
-  'Card or bank details (payments are handled by Google Play)',
+  'Card or bank details',
 ];
 
 function Badge({ ok, children }) {
@@ -114,11 +107,11 @@ export default function DataSafety() {
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="rounded-2xl bg-card p-5 ring-1 ring-samaan/15">
               <p className="font-heading text-xl text-charcoal">What we collect</p>
-              <p className="mt-1 text-sm text-charcoal/70">Account details, purchases and the reviews you choose to post.</p>
+              <p className="mt-1 text-sm text-charcoal/70">Account details and the reviews you choose to post.</p>
             </div>
             <div className="rounded-2xl bg-card p-5 ring-1 ring-samaan/15">
               <p className="font-heading text-xl text-charcoal">What we share</p>
-              <p className="mt-1 text-sm text-charcoal/70">Only purchase details, with Google Play billing. Nothing else.</p>
+              <p className="mt-1 text-sm text-charcoal/70">Nothing. Your data stays with the library and is never sold.</p>
             </div>
             <div className="rounded-2xl bg-card p-5 ring-1 ring-samaan/15">
               <p className="font-heading text-xl text-charcoal">What stays put</p>
@@ -156,13 +149,13 @@ export default function DataSafety() {
           </Section>
 
           <Section title="3. Security practices" icon={Lock}>
-            <p>All data travels over an encrypted connection. Passwords are stored encrypted, purchase tokens are verified with Google before a book unlocks, and access to stored data is limited to the people who run the library.</p>
+            <p>All data travels over an encrypted connection. Passwords are stored encrypted, and access to stored data is limited to the people who run the library.</p>
             <p>You can use most of the app without an account — signing in is only needed to buy a book, leave a review, or keep your library across devices.</p>
           </Section>
 
           <Section title="4. Deleting your data" icon={Trash2}>
             <p>
-              You can delete your account and its data yourself from the <Link to="/settings" className="font-semibold text-scarlet underline">Settings</Link> screen. That removes your account record, the reviews you posted, and any purchase records we hold. Reading history, favourites and badges are cleared from your device when you clear them in the app or uninstall it.
+              You can delete your account and its data yourself from the <Link to="/settings" className="font-semibold text-scarlet underline">Settings</Link> screen. That removes your account record and the reviews you posted. Reading history, favourites and badges are cleared from your device when you clear them in the app or uninstall it.
             </p>
             <p>
               If you would rather ask us to do it, <Link to="/contact" className="font-semibold text-scarlet underline">contact us</Link> and we will delete your data within 30 days.
