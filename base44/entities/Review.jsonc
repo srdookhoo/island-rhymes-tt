@@ -24,8 +24,21 @@
     "rating"
   ],
   "rls": {
-    "read": {},
-    "create": {},
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": null,
     "update": {
       "$or": [
         {
