@@ -111,7 +111,7 @@ export default function DataSafety() {
             </div>
             <div className="rounded-2xl bg-card p-5 ring-1 ring-samaan/15">
               <p className="font-heading text-xl text-charcoal">What we share</p>
-              <p className="mt-1 text-sm text-charcoal/70">Nothing. Your data stays with the library and is never sold.</p>
+              <p className="mt-1 text-sm text-charcoal/70">Nothing with third parties or advertisers, and never sold. Reviews you post are visible to other readers.</p>
             </div>
             <div className="rounded-2xl bg-card p-5 ring-1 ring-samaan/15">
               <p className="font-heading text-xl text-charcoal">What stays put</p>
@@ -158,7 +158,7 @@ export default function DataSafety() {
               You can delete your account and its data yourself from the <Link to="/settings" className="font-semibold text-scarlet underline">Settings</Link> screen. That removes your account record and the reviews you posted. Reading history, favourites and badges are cleared from your device when you clear them in the app or uninstall it.
             </p>
             <p>
-              If you would rather ask us to do it, <Link to="/contact" className="font-semibold text-scarlet underline">contact us</Link> and we will delete your data within 30 days.
+              If you would rather ask us to do it, <Link to="/contact" className="font-semibold text-scarlet underline">contact us</Link> or use our <Link to="/delete-account" className="font-semibold text-scarlet underline">delete account page</Link>, and we will delete your data within 30 days.
             </p>
           </Section>
 

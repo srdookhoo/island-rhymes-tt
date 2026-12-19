@@ -36,11 +36,12 @@ export default function PrivacyPolicy() {
           <Section title="1. Information we collect">
             <p><strong>Account information.</strong> When you create an account, we store your email address and an encrypted password. If you sign in with Google, Microsoft, Facebook, or Apple, we receive only the details those providers share with us (such as your email) to sign you in.</p>
             <p><strong>Reading activity.</strong> Your reading history and earned badges are stored locally on your device using your browser&apos;s storage. They are not sent to our servers.</p>
-            <p><strong>Usage data and device identifiers.</strong> We may collect anonymous analytics about how the app is used (such as which screens are opened) to improve it. The mobile app version also uses a device and app-instance identifier for app functionality, account security and crash diagnostics. It is never used for advertising and never sold.</p>
+            <p><strong>Reviews and ratings.</strong> If you choose to review a story, your display name, star rating and comment are stored on our servers and shown to other readers on that story&apos;s page. Reviews are optional, and you can delete your own review at any time.</p>
+            <p><strong>Device or other IDs.</strong> The mobile app version uses a device and app-instance identifier so the app can run correctly, keep your account secure and report crashes. It is not used to track you across other apps or websites, is not used for advertising, is not shared with third parties, and is never sold.</p>
           </Section>
 
           <Section title="2. How we use information">
-            <p>We use your information to: create and manage your account; remember your reading history and badges on your device; respond to support requests; and improve the app&apos;s content and performance.</p>
+            <p>We use your information to: create and manage your account; remember your reading history and badges on your device; show the reviews you choose to post; respond to support requests; keep the app secure and diagnose crashes; and improve the app&apos;s content and performance.</p>
           </Section>
 
           <Section title="3. Children&apos;s privacy">
@@ -48,7 +49,8 @@ export default function PrivacyPolicy() {
           </Section>
 
           <Section title="4. How we share information">
-            <p>We do not sell your information. We share it only with the service providers that help run the app (such as the sign-in providers listed above), and where required by law. These providers process your data under their own privacy policies.</p>
+            <p>We do not sell your information and we do not share it with advertisers or data brokers. We share it only with the service providers that help run the app (such as hosting and the sign-in providers listed above), and where required by law. These providers process your data under their own privacy policies.</p>
+            <p>Reviews you choose to post (your display name, rating and comment) are visible to other readers inside the app. Reading history, favourites and badges are never shared, because they stay on your device.</p>
           </Section>
 
           <Section title="5. Data retention">
