@@ -1,19 +1,54 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.52';
 import { secrets } from 'base44:runtime';
 
+const MAX_QUANTITY = 10;
+
 export default async function (req) {
   try {
     const base44 = createClientFromRequest(req);
+    const user = await base44.auth.me();
+    if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
+
     const body = await req.json().catch(() => ({}));
-    const items = Array.isArray(body.items) ? body.items : [];
-    if (!items.length) {
+    const requested = Array.isArray(body.items) ? body.items : [];
+    if (!requested.length) {
       return Response.json({ error: 'Your cart is empty.' }, { status: 400 });
     }
 
-    const total = items.reduce((s, i) => s + Number(i.price || 0) * Number(i.quantity || 1), 0);
-    if (total <= 0) {
-      return Response.json({ error: 'Invalid order total.' }, { status: 400 });
+    // Prices always come from the stored Book records, never from the request body.
+    const items = [];
+    for (const raw of requested) {
+      const bookId = String(raw?.book_id || raw?.id || '');
+      if (!bookId) {
+        return Response.json({ error: 'A cart item is missing its book id.' }, { status: 400 });
+      }
+      const quantity = Number(raw?.quantity ?? 1);
+      if (!Number.isInteger(quantity) || quantity < 1 || quantity > MAX_QUANTITY) {
+        return Response.json({ error: 'Invalid item quantity.' }, { status: 400 });
+      }
+      let book = null;
+      try {
+        book = await base44.asServiceRole.entities.Book.get(bookId);
+      } catch {
+        book = null;
+      }
+      if (!book || book.available === false) {
+        return Response.json(
+          { error: 'One of the books in your cart is no longer available.' },
+          { status: 400 }
+        );
+      }
+      const price = Number(book.price);
+      if (!Number.isFinite(price) || price <= 0) {
+        return Response.json(
+          { error: 'One of the books in your cart cannot be purchased right now.' },
+          { status: 400 }
+        );
+      }
+      items.push({ book_id: book.id, title: book.title, price, quantity });
     }
+
+    const total = items.reduce((s, i) => s + i.price * i.quantity, 0);
 
     const orderReference = 'TT-' + Date.now().toString(36).toUpperCase();
     const itemsSummary = items.map((i) => `${i.quantity}x ${i.title}`).join(', ');
@@ -25,8 +60,8 @@ export default async function (req) {
         order_reference: orderReference,
         total,
         status: 'pending',
-        customer_email: body.customer_email || '',
-        customer_name: body.customer_name || '',
+        customer_email: body.customer_email || user.email || '',
+        customer_name: body.customer_name || user.full_name || '',
         items_json: itemsJson,
       });
     } catch {
@@ -48,8 +83,8 @@ export default async function (req) {
       );
     }
 
-    const returnUrl =
-      body.return_url || new URL('/order-success', new URL(req.url).origin).href;
+    // The return target is always this app's own origin — never caller-supplied.
+    const returnUrl = new URL('/order-success', new URL(req.url).origin).href;
 
     let data = {};
     try {
@@ -66,8 +101,8 @@ export default async function (req) {
           reference: orderReference,
           description: itemsSummary,
           return_url: returnUrl,
-          customer_email: body.customer_email || undefined,
-          customer_name: body.customer_name || undefined,
+          customer_email: body.customer_email || user.email || undefined,
+          customer_name: body.customer_name || user.full_name || undefined,
         }),
       });
       data = await res.json().catch(() => ({}));
