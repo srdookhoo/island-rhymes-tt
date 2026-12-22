@@ -1,5 +1,3 @@
-import { base44 } from '@/api/base44Client';
-
 export const MEMBERSHIP_PLANS = [
   {
     id: 'monthly',
@@ -44,27 +42,3 @@ export const MEMBERSHIP_PLANS = [
     ],
   },
 ];
-
-/**
- * Opens Stripe Checkout. When the app runs inside the builder preview iframe the
- * tab is opened synchronously in the click handler so popup blockers keep it.
- */
-export async function startMembershipCheckout(planId) {
-  const isFramed = window.self !== window.top;
-  const checkoutTab = isFramed ? window.open('', '_blank') : null;
-  if (isFramed && !checkoutTab) {
-    throw new Error('Allow pop-ups to continue to checkout.');
-  }
-  if (checkoutTab) checkoutTab.opener = null;
-
-  try {
-    const res = await base44.functions.invoke('createMembershipCheckout', { plan_id: planId });
-    const url = res?.data?.url;
-    if (!url) throw new Error(res?.data?.error || 'Could not start checkout.');
-    if (checkoutTab) checkoutTab.location.replace(url);
-    else window.location.assign(url);
-  } catch (error) {
-    checkoutTab?.close();
-    throw error;
-  }
-}

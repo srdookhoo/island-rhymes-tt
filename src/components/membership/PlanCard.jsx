@@ -1,7 +1,7 @@
 import React from 'react';
 import { Check, Sparkles } from 'lucide-react';
 
-export default function PlanCard({ plan, isCurrent, busy, onChoose }) {
+export default function PlanCard({ plan }) {
   return (
     <div
       className={`relative flex flex-col rounded-2xl bg-card p-6 ring-1 ${
@@ -27,14 +27,6 @@ export default function PlanCard({ plan, isCurrent, busy, onChoose }) {
           </li>
         ))}
       </ul>
-      <button
-        type="button"
-        onClick={() => onChoose(plan.id)}
-        disabled={busy}
-        className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-scarlet px-6 py-3 font-semibold text-cream transition hover:bg-scarlet/90 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-scarlet focus-visible:ring-offset-2"
-      >
-        {busy ? 'Opening checkout…' : isCurrent ? 'Renew or extend' : 'Choose this plan'}
-      </button>
     </div>
   );
 }
