@@ -9,10 +9,16 @@ const TITLES = {
   '/settings': 'Settings',
   '/about': 'About',
   '/contact': 'Contact',
+  '/membership': 'Membership',
 };
 
 function isChildPath(pathname) {
-  return pathname.startsWith('/book/') || pathname === '/about' || pathname === '/contact';
+  return (
+    pathname.startsWith('/book/') ||
+    pathname === '/about' ||
+    pathname === '/contact' ||
+    pathname === '/membership'
+  );
 }
 
 export default function Header() {

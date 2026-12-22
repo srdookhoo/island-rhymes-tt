@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { useAuth } from '@/lib/AuthContext';
 import { base44 } from '@/api/base44Client';
-import { LogOut, Trash2, User as UserIcon, AlertTriangle, Compass } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { LogOut, Trash2, User as UserIcon, AlertTriangle, Compass, Crown } from 'lucide-react';
 import { startTour } from '@/lib/onboarding';
 import {
   AlertDialog,
@@ -48,6 +49,15 @@ export default function Settings() {
             </div>
           </div>
           {user?.role && <p className="mt-4 text-sm uppercase tracking-wide text-samaan">Role: {user.role}</p>}
+        </section>
+
+        <section className="mt-6">
+          <Link
+            to="/membership"
+            className="inline-flex items-center gap-2 rounded-full bg-samaan px-5 py-2.5 font-semibold text-cream transition hover:bg-samaan/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-scarlet focus-visible:ring-offset-2"
+          >
+            <Crown className="h-4 w-4" /> Membership plans
+          </Link>
         </section>
 
         <section className="mt-6">

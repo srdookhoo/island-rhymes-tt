@@ -1,0 +1,108 @@
+{
+  "name": "Membership",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "The app user this membership belongs to"
+    },
+    "user_email": {
+      "type": "string"
+    },
+    "plan_id": {
+      "type": "string",
+      "enum": [
+        "monthly",
+        "annual",
+        "prepaid_3m"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "purple"
+      ]
+    },
+    "plan_name": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "subscription",
+        "payment"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "past_due",
+        "canceled",
+        "expired"
+      ],
+      "default": "active",
+      "enumColors": [
+        "green",
+        "yellow",
+        "gray",
+        "red"
+      ]
+    },
+    "current_period_end": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the paid access runs out unless it renews"
+    },
+    "stripe_customer_id": {
+      "type": "string"
+    },
+    "stripe_subscription_id": {
+      "type": "string"
+    },
+    "stripe_session_id": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string",
+      "default": "stripe"
+    }
+  },
+  "required": [
+    "user_id",
+    "plan_id",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

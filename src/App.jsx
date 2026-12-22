@@ -23,6 +23,7 @@ const PrivacyPolicy = lazy(() => import('@/pages/PrivacyPolicy'));
 const DataSafety = lazy(() => import('@/pages/DataSafety'));
 const TermsOfUse = lazy(() => import('@/pages/TermsOfUse'));
 const DeleteAccount = lazy(() => import('@/pages/DeleteAccount'));
+const Membership = lazy(() => import('@/pages/Membership'));
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -63,6 +64,7 @@ const AuthenticatedApp = () => {
           <Route path="/data-safety" element={<DataSafety />} />
           <Route path="/terms" element={<TermsOfUse />} />
           <Route path="/delete-account" element={<DeleteAccount />} />
+          <Route path="/membership" element={<Membership />} />
         </Route>
         <Route path="*" element={<PageNotFound />} />
       </Routes>

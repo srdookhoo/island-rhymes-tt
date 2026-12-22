@@ -12,6 +12,7 @@ const links = [
   { label: 'Reading History', to: '/history', top: '60%', left: '50%' },
   { label: 'The Storyteller', to: '/#storyteller', top: '70%', left: '66%' },
   { label: 'Join the Village', to: '/#village', top: '80%', left: '24%' },
+  { label: 'Membership', to: '/membership', top: '88%', left: '62%' },
 ];
 
 const LOGO = 'https://media.base44.com/images/public/6abd0752646018ec90ff9353/6190dccbc_generated_image.png';
