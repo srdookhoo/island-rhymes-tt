@@ -72,7 +72,14 @@ export default function SiteFooter() {
             <h4 className="font-heading text-xl text-poui">Say Hello</h4>
             <ul className="mt-3 space-y-2 text-cream/90">
               <li>Port of Spain, Trinidad & Tobago</li>
-              <li>hello@islandrhythmbooks.tt</li>
+              <li>
+                <a
+                  href="mailto:ttchildrensbookseries@gmail.com"
+                  className="inline-flex min-h-11 items-center break-all underline decoration-cream/40 underline-offset-4 transition hover:text-poui hover:decoration-poui focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-poui"
+                >
+                  ttchildrensbookseries@gmail.com
+                </a>
+              </li>
             </ul>
             <div className="mt-4 flex gap-3">
               <a href="#" aria-label="Instagram" className="grid h-11 w-11 place-items-center rounded-full bg-cream/10 transition hover:bg-cream/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-poui"><Instagram className="h-5 w-5" aria-hidden="true" /></a>
@@ -85,7 +92,7 @@ export default function SiteFooter() {
               >
                 <Facebook className="h-5 w-5" aria-hidden="true" />
               </a>
-              <a href="mailto:hello@islandrhythmbooks.tt" aria-label="Email" className="grid h-11 w-11 place-items-center rounded-full bg-cream/10 transition hover:bg-cream/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-poui"><Mail className="h-5 w-5" aria-hidden="true" /></a>
+              <a href="mailto:ttchildrensbookseries@gmail.com" aria-label="Email Island Rhymes T&T" className="grid h-11 w-11 place-items-center rounded-full bg-cream/10 transition hover:bg-cream/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-poui"><Mail className="h-5 w-5" aria-hidden="true" /></a>
             </div>
             <a
               href={FACEBOOK_URL}
