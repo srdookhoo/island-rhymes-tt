@@ -4,6 +4,7 @@ import { Instagram, Facebook, Mail, Heart } from 'lucide-react';
 import { Image } from '@/components/ui/image';
 
 const LOGO = 'https://media.base44.com/images/public/6abd0752646018ec90ff9353/6190dccbc_generated_image.png';
+const FACEBOOK_URL = 'https://www.facebook.com/tt.childrens.book.series';
 
 export default function SiteFooter() {
   const [email, setEmail] = useState('');
@@ -45,9 +46,9 @@ export default function SiteFooter() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full rounded-full border border-cream/30 bg-cream/10 px-4 py-2 text-cream placeholder:text-cream/50 focus:border-poui focus:outline-none"
+                  className="min-h-11 w-full rounded-full border border-cream/30 bg-cream/10 px-4 py-2 text-base text-cream placeholder:text-cream/50 focus:border-poui focus:outline-none"
                 />
-                <button className="rounded-full bg-poui px-5 py-2 font-semibold text-charcoal transition hover:brightness-105">
+                <button className="min-h-11 shrink-0 rounded-full bg-poui px-5 py-2 font-semibold text-charcoal transition hover:brightness-105">
                   Join
                 </button>
               </form>
@@ -74,10 +75,26 @@ export default function SiteFooter() {
               <li>hello@islandrhythmbooks.tt</li>
             </ul>
             <div className="mt-4 flex gap-3">
-              <a href="#" aria-label="Instagram" className="grid h-10 w-10 place-items-center rounded-full bg-cream/10 transition hover:bg-cream/20"><Instagram className="h-5 w-5" /></a>
-              <a href="#" aria-label="Facebook" className="grid h-10 w-10 place-items-center rounded-full bg-cream/10 transition hover:bg-cream/20"><Facebook className="h-5 w-5" /></a>
-              <a href="mailto:hello@islandrhythmbooks.tt" aria-label="Email" className="grid h-10 w-10 place-items-center rounded-full bg-cream/10 transition hover:bg-cream/20"><Mail className="h-5 w-5" /></a>
+              <a href="#" aria-label="Instagram" className="grid h-11 w-11 place-items-center rounded-full bg-cream/10 transition hover:bg-cream/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-poui"><Instagram className="h-5 w-5" aria-hidden="true" /></a>
+              <a
+                href={FACEBOOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Island Rhymes T&T on Facebook"
+                className="grid h-11 w-11 place-items-center rounded-full bg-cream/10 transition hover:bg-cream/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-poui"
+              >
+                <Facebook className="h-5 w-5" aria-hidden="true" />
+              </a>
+              <a href="mailto:hello@islandrhythmbooks.tt" aria-label="Email" className="grid h-11 w-11 place-items-center rounded-full bg-cream/10 transition hover:bg-cream/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-poui"><Mail className="h-5 w-5" aria-hidden="true" /></a>
             </div>
+            <a
+              href={FACEBOOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-cream/90 underline decoration-cream/40 underline-offset-4 transition hover:text-poui hover:decoration-poui focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-poui"
+            >
+              Follow us on Facebook
+            </a>
           </div>
         </div>
 
