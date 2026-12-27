@@ -1,3 +1,9 @@
+export function isMembershipActive(membership) {
+  if (!membership || membership.status !== 'active') return false;
+  if (!membership.current_period_end) return true;
+  return new Date(membership.current_period_end).getTime() > Date.now();
+}
+
 export const MEMBERSHIP_PLANS = [
   {
     id: 'monthly',
