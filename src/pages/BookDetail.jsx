@@ -12,8 +12,6 @@ import ShareButton from '@/components/ShareButton';
 import ReviewSection from '@/components/ReviewSection';
 import ThemeTags from '@/components/ThemeTags';
 import FavoriteButton from '@/components/FavoriteButton';
-import useMembership from '@/hooks/useMembership';
-import StoryGate from '@/components/membership/StoryGate';
 
 const bookCache = new Map();
 
@@ -24,7 +22,6 @@ export default function BookDetail() {
   const [speaking, setSpeaking] = useState(false);
   const canSpeak = typeof window !== 'undefined' && 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function';
   const { logReading } = useReadingHistory();
-  const { loading: memberLoading, isMember } = useMembership();
   const { ref, pullDistance, refreshing } = usePullToRefresh(() =>
     base44.entities.Book.get(id).then((b) => { bookCache.set(id, b); setBook(b); }).catch(() => {})
   );
@@ -41,10 +38,10 @@ export default function BookDetail() {
       .then((b) => {
         bookCache.set(id, b);
         setBook(b);
-        if (isMember) logReading(b);
+        logReading(b);
       })
       .catch(() => setNotFound(true));
-  }, [id, logReading, isMember]);
+  }, [id, logReading]);
 
   useEffect(() => {
     return () => {
@@ -83,18 +80,6 @@ export default function BookDetail() {
         <div className="h-10 w-10 animate-spin rounded-full border-4 border-samaan/20 border-t-scarlet" />
       </div>
     );
-  }
-
-  if (memberLoading) {
-    return (
-      <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-samaan/20 border-t-scarlet" />
-      </div>
-    );
-  }
-
-  if (!isMember) {
-    return <StoryGate book={book} />;
   }
 
   if (book.ebook_id) {
