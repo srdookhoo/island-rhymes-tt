@@ -8,7 +8,7 @@ import ShareButton from '@/components/ShareButton';
 import FavoriteButton from '@/components/FavoriteButton';
 
 // Store listing links — fill these in once the listings are live.
-const GOOGLE_PLAY_URL = '';
+const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.base6abd0752646018ec90ff9353.app';
 const APP_STORE_URL = '';
 
 export default function StoryPreview({ book }) {
