@@ -5,6 +5,8 @@ import { Image } from '@/components/ui/image';
 import { useReadingHistory } from '@/lib/reading-history-context';
 import { Volume2, VolumeX, BookOpen, Sparkles } from 'lucide-react';
 import EbookLayout from '@/components/EbookLayout';
+import StoryPreview from '@/components/StoryPreview';
+import { isNativeApp } from '@/lib/nativeApp';
 import BackButton from '@/components/BackButton';
 import { usePullToRefresh } from '@/hooks/usePullToRefresh';
 import PullIndicator from '@/components/PullIndicator';
@@ -83,7 +85,7 @@ export default function BookDetail() {
   }
 
   if (book.ebook_id) {
-    return <EbookLayout book={book} />;
+    return isNativeApp() ? <EbookLayout book={book} /> : <StoryPreview book={book} />;
   }
 
   return (
